@@ -36,14 +36,14 @@ kubectl -n <NAMESPACE> create secret generic <SECRET_NAME> \
 
 # mezod
 
-![Version: 14.0.2](https://img.shields.io/badge/Version-14.0.2-informational?style=flat-square) ![AppVersion: v13.0.2](https://img.shields.io/badge/AppVersion-v13.0.2-informational?style=flat-square)
+![Version: 14.0.3](https://img.shields.io/badge/Version-14.0.3-informational?style=flat-square) ![AppVersion: v13.0.3](https://img.shields.io/badge/AppVersion-v13.0.3-informational?style=flat-square)
 
 ## Values
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
 | image | string | `"mezo/mezod"` |  |
-| tag | string | `"v13.0.2"` |  |
+| tag | string | `"v13.0.3"` |  |
 | imagePullPolicy | string | `"Always"` |  |
 | env.NETWORK | string | `"mainnet"` | Select the network to connect to (mainnet or testnet) |
 | env.PUBLIC_IP | string | `"CHANGE_ME"` | Set public IP address of the validator |
