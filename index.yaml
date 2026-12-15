@@ -2,6 +2,14 @@ apiVersion: v1
 entries:
   mezod:
   - apiVersion: v2
+    appVersion: v13.0.4
+    created: "2026-12-15T12:41:58.733928652Z"
+    digest: 958df726e85f9254134f3efe92c41506d68137a22040326ce06a1443175f19b5
+    name: mezod
+    urls:
+    - https://github.com/mezo-org/validator-kit/releases/download/v14.0.4/mezod-14.0.4.tgz
+    version: 14.0.4
+  - apiVersion: v2
     appVersion: v13.0.3
     created: "2026-12-11T12:26:16.215872361Z"
     digest: e0c93adee3799755c35526cba9ba34fae22b9d67ebf1f382963c6355862ba337
@@ -273,4 +281,4 @@ entries:
     urls:
     - https://github.com/mezo-org/validator-kit/releases/download/v1.0.0/mezod-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-11T12:26:16.215261661Z"
+generated: "2026-12-15T12:41:58.733158862Z"
