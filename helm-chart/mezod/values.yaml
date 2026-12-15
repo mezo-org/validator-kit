@@ -1,5 +1,5 @@
 image: "mezo/mezod"
-tag: "v13.0.3"
+tag: "v13.0.4"
 imagePullPolicy: Always
 
 env:
