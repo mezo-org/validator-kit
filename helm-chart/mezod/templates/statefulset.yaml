@@ -175,6 +175,8 @@ spec:
           command:
             - /bin/sh
             - -c
+          # The shell is PID 1 and ignores SIGTERM, so the script forwards
+          # SIGTERM to mezod and exits with the exit code of mezod.
           args:
             - |
               yes "$(KEYRING_PASSWORD)" | mezod ethereum-sidecar \
@@ -188,7 +190,13 @@ spec:
                 {{- end }}
                 --ethereum-sidecar.server.assets-unlocked-endpoint=localhost:{{ .Values.service.public.ports.grpc }} \
                 --keyring-backend=file \
-                --key-name=$(KEYRING_NAME)
+                --key-name=$(KEYRING_NAME) &
+              pid=$!
+              trap 'kill -TERM "$pid" 2>/dev/null' TERM INT
+              wait "$pid"
+              status=$?
+              if kill -0 "$pid" 2>/dev/null; then wait "$pid"; status=$?; fi
+              exit "$status"
           env:
             - name: ETHEREUM_ENDPOINT
               valueFrom:

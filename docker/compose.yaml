@@ -46,6 +46,9 @@ services:
     entrypoint: 
       - /bin/sh
       - -c
+    # The shell is PID 1 and ignores SIGTERM, so the script forwards SIGTERM
+    # to mezod and exits with the exit code of mezod. $$ keeps a shell
+    # variable away from Compose interpolation.
     command:
       - |
         yes "${KEYRING_PASSWORD}" | mezod ethereum-sidecar \
@@ -55,7 +58,13 @@ services:
           --ethereum-sidecar.server.network=${MEZOD_ETHEREUM_SIDECAR_SERVER_NETWORK} \
           --ethereum-sidecar.server.assets-unlocked-endpoint=mezod:9090 \
           --keyring-backend=file \
-          --key-name=${KEYRING_NAME}
+          --key-name=${KEYRING_NAME} &
+        pid=$$!
+        trap 'kill -TERM "$$pid" 2>/dev/null' TERM INT
+        wait "$$pid"
+        status=$$?
+        if kill -0 "$$pid" 2>/dev/null; then wait "$$pid"; status=$$?; fi
+        exit "$$status"
     restart: always
     expose:
       - 7500
